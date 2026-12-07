@@ -207,7 +207,7 @@
 .wayfarer-ui .journey-hero, .wayfarer-ui .booking-hero, .wayfarer-ui .story-hero {
   @apply bg-reef text-linen;
 }
-.wayfarer-ui .journey-hero .eyebrow, .wayfarer-ui .journey-source,
+.wayfarer-ui .journey-hero .eyebrow,
 .wayfarer-ui .booking-hero .eyebrow, .wayfarer-ui .story-hero .eyebrow { color: var(--color-ember); }
 .wayfarer-ui .journey-masthead h1, .wayfarer-ui .editorial-intro h1 {
   font-size: clamp(2.95rem, 7.3vw, 8rem);
@@ -529,10 +529,38 @@
 }
 .wayfarer-ui .journey-masthead { margin: 0; }
 .wayfarer-ui .journey-lead .collection-back { justify-self: start; margin-bottom: 1.35rem; }
-.wayfarer-ui :is(.journey-lead .collection-back, .journey-source, .journey-facts dt) { @apply font-label; }
+.wayfarer-ui :is(.journey-lead .collection-back, .journey-facts dt) { @apply font-label; }
 .wayfarer-ui .service-hero h1 { font-size: clamp(3.15rem, 9vw, 9rem); max-width: 12ch; }
 .wayfarer-ui .service-hero .lede { max-width: 43ch; }
 .wayfarer-ui .about-hero .story-layout { max-width: 1260px; }
+.about-story { background: var(--paper); color: var(--ink); }
+.about-story-row {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(1.15rem, 5vw, 5.5rem);
+  padding-block: clamp(1.9rem, 5vw, 4.25rem);
+  border-top: 1px solid #6d5a4055;
+}
+.about-story-row:first-child { padding-top: 0; border: 0; }
+.about-story-row:last-child { padding-bottom: 0; }
+.about-story-row h2 { margin: 0; max-width: 15ch; text-wrap: balance; }
+.about-story-prose { max-width: 59ch; font-size: clamp(1rem, 1.25vw, 1.16rem); line-height: 1.7; }
+.about-story-prose em { font-weight: 700; }
+.about-story-kicker {
+  @apply font-label;
+  max-width: 30ch;
+  margin-top: 1rem;
+  color: var(--ochre);
+  font-size: .82rem;
+  text-transform: uppercase;
+}
+.about-story-photo { height: clamp(14rem, 43vw, 32rem); margin: 0 0 clamp(1.9rem, 5vw, 4.25rem); overflow: hidden; }
+.about-story-photo img { object-position: center 44%; }
+@media (max-width: 700px) {
+  .about-story-row { grid-template-columns: minmax(0, 1fr); }
+  .about-story-row h2 { max-width: 18ch; }
+}
 .wayfarer-ui .tickets-hero .booking-masthead, .wayfarer-ui .about-hero .story-layout { grid-template-columns: minmax(0, 1fr); }
 .wayfarer-ui .way-page-cover { min-height: clamp(37rem, 78svh, 55rem); display: grid; align-items: end; }
 .wayfarer-ui .way-page-cover h1 { max-width: 13ch; }

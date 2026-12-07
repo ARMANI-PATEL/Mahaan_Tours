@@ -93,13 +93,13 @@ if (!calmMotion.matches && "IntersectionObserver" in window) {
       observer.unobserve(entry.target);
     }
   }, { threshold: 0.1 });
-  document.querySelectorAll(".tour-cover, .tour-experience figure, .photo-rail-list, .home-landscape")
+  document.querySelectorAll(".tour-cover, .tour-experience figure, .photo-rail-list, .home-landscape, .about-story-photo")
     .forEach((photo) => {
       photo.classList.add("motion-image");
       arrivals.observe(photo);
     });
   document.querySelectorAll(
-    ".home-chapter-heading, .photo-rail-heading, .card-copy, .guide-grid > article, .tour-days > li, .journey-facts > div, .departure-picker, .enquiry, .booking-introduction, .contact-page address"
+    ".home-chapter-heading, .photo-rail-heading, .card-copy, .guide-grid > article, .tour-days > li, .journey-facts > div, .departure-picker, .enquiry, .booking-introduction, .contact-page address, .about-story-copy"
   ).forEach((section) => {
     section.classList.add("motion-copy");
     arrivals.observe(section);
@@ -266,24 +266,24 @@ if (journeyNavigation) {
 }
 
 const routes = new Map([
-  ["dwarka-somnath", ["Gujarat Temple Circuit", "Southern Travels"]],
-  ["kutch", ["Kutch Rann Utsav & Dholavira", "Mount Rangers"]],
-  ["rajasthan", ["Rajasthan Forts & Desert Circuit", "Travel Space Holidays"]],
-  ["kerala", ["Kerala Hills & Backwaters", "Green Earth Trails"]],
-  ["kashmir", ["Kashmir New Year Group Trip", "TravelCoffee"]],
-  ["ladakh", ["Leh to Leh Ladakh Bike Expedition", "Ladakh Bikers"]],
-  ["varanasi", ["Lucknow, Ayodhya & Varanasi", "Magic Tours of India"]],
-  ["goa", ["North & South Goa Group Tour", "The Budget Yatra"]],
-  ["singapore", ["Singapore & Sentosa from Kochi", "Alisha Tours & Travels"]],
-  ["dubai", ["Dubai Creek, City & Desert", "Star Tours"]],
-  ["thailand", ["Bangkok, Pattaya & Phuket", "SALA Private Journeys"]],
-  ["bali", ["Bali in Depth: Ubud & South Bali", "Amani Journeys"]],
-  ["himachal", ["Shimla, Kullu & Manali by Rail", "Mount Rangers"]],
-  ["sikkim", ["Gangtok & Darjeeling Hill Circuit", "Travel Space Holidays"]],
-  ["golden-triangle", ["Delhi, Agra & Jaipur Golden Triangle", "G Adventures"]],
-  ["vietnam", ["Classic Vietnam: Hanoi to Ho Chi Minh City", "G Adventures"]],
-  ["sri-lanka", ["Sri Lanka Express: Tea Hills to Galle", "G Adventures"]],
-  ["japan", ["Japan Express: Osaka to Tokyo", "G Adventures"]],
+  ["dwarka-somnath", "Gujarat Temple Circuit"],
+  ["kutch", "Kutch Rann Utsav & Dholavira"],
+  ["rajasthan", "Rajasthan Forts & Desert Circuit"],
+  ["kerala", "Kerala Hills & Backwaters"],
+  ["kashmir", "Kashmir New Year Group Trip"],
+  ["ladakh", "Leh to Leh Ladakh Bike Expedition"],
+  ["varanasi", "Lucknow, Ayodhya & Varanasi"],
+  ["goa", "North & South Goa Group Tour"],
+  ["singapore", "Singapore & Sentosa from Kochi"],
+  ["dubai", "Dubai Creek, City & Desert"],
+  ["thailand", "Bangkok, Pattaya & Phuket"],
+  ["bali", "Bali in Depth: Ubud & South Bali"],
+  ["himachal", "Shimla, Kullu & Manali by Rail"],
+  ["sikkim", "Gangtok & Darjeeling Hill Circuit"],
+  ["golden-triangle", "Delhi, Agra & Jaipur Golden Triangle"],
+  ["vietnam", "Classic Vietnam: Hanoi to Ho Chi Minh City"],
+  ["sri-lanka", "Sri Lanka Express: Tea Hills to Galle"],
+  ["japan", "Japan Express: Osaka to Tokyo"],
 ]);
 const query = new URLSearchParams(location.search);
 const enquiry = document.querySelector("[data-enquiry]");
@@ -316,21 +316,17 @@ if (enquiry) {
   const fields = enquiry.elements;
   const destination = fields.namedItem("Destination");
   const topic = fields.namedItem("Topic");
-  const [route] = routes.get(query.get("route")) || [];
-  const [requestedTour, operator] = routes.get(query.get("topic")) || [];
+  const route = routes.get(query.get("route"));
+  const requestedTour = routes.get(query.get("topic"));
   if (destination && route) destination.value = route;
   if (topic && requestedTour) topic.value = requestedTour;
   const preferredDeparture = fields.namedItem("Preferred departure");
-  const publishedBy = fields.namedItem("Tour operator");
   const date = query.get("departure") ?? "";
-  if (operator && preferredDeparture && publishedBy && /^\d{4}-\d{2}-\d{2}$/.test(date) && date >= todayInIndia()) {
+  if (requestedTour && preferredDeparture && /^\d{4}-\d{2}-\d{2}$/.test(date) && date >= todayInIndia()) {
     preferredDeparture.value = date;
     if (preferredDeparture.value) {
-      publishedBy.value = operator;
-      for (const field of [preferredDeparture, publishedBy]) {
-        field.disabled = false;
-        field.closest("label").hidden = false;
-      }
+      preferredDeparture.disabled = false;
+      preferredDeparture.closest("label").hidden = false;
     }
   }
 

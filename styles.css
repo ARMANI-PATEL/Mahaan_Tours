@@ -442,7 +442,6 @@ h3 { font-size: 1.9rem; line-height: 1; }
 }
 .journey-masthead h1 { max-width: 17ch; }
 .journey-introduction .lede { margin-top: 0; font-size: 1rem; }
-.journey-source { font-size: .86rem; color: var(--ochre); }
 .journey-hero .photo-window { height: clamp(290px, 43vw, 580px); }
 .journey-hero img { height: 100%; box-shadow: none; }
 .journey-hero img[src$="somnath.jpg"] { object-position: center 33%; }
